@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏥 MedFlow AI
+# MedFlow AI
 
 **A multi-agent healthcare platform with separate portals for patients, doctors, hospital administrators and family members.**
 
@@ -11,141 +11,140 @@
 ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/AI-OpenAI%20gpt--4o--mini-412991?style=flat-square)
 
-[Highlights](#-key-highlights) · [AI agents](#-ai-agent-ecosystem) · [Portals](#%EF%B8%8F-portals--features) · [Tech stack](#%EF%B8%8F-technology-stack) · [Run locally](#-local-development)
-
-**[Live demo](https://maha-beta.vercel.app)**
+[What it does](#what-it-does) · [Screenshot](#screenshot) · [AI agents](#ai-agents) · [Portals](#portals) · [Architecture](#architecture) · [Quick start](#quick-start) · [Build log](#build-log) · [Status](#status-and-known-issues)
 
 </div>
 
 > **Demonstration project.** MedFlow AI is a software prototype. It is not a medical device, and its AI output must not be used for real diagnosis or treatment.
 
-MedFlow AI is an AI-driven healthcare management platform that provides distinct, context-aware portals for **Patients**, **Doctors**, **Hospital Administrators** and **Family Members**, all unified by a multi-agent AI ecosystem.
+MedFlow AI gives each person in a hospital workflow their own portal: patients get a health assistant and appointments, doctors get AI-drafted SOAP notes and patient briefings, administrators get bed, staff and billing views, and families get plain-language updates. A single Supabase edge function calls OpenAI and shapes its behaviour by role.
 
----
+![MedFlow AI sign-in screen with role-based demo access](docs/screenshots/01-sign-in.png)
 
-## 🌟 Key Highlights
+**Stack:** React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui · Framer Motion · TanStack Query · React Router 6 · Supabase (Auth, Postgres, Realtime, Edge Functions) · OpenAI `gpt-4o-mini`
 
-- **Multi-Agent Architecture**: Discrete AI agents tailored for clinical, administrative, and patient support roles.
-- **Real-Time Integration**: Built on Supabase for instant data synchronization across all user portals.
-- **Premium Design Logic**: High-contrast dark medical theme with fluid animations and responsive layouts.
-- **Predictive Intelligence**: AI-powered features like Predictive Discharge and Automated Clinical Summaries.
+## What it does
 
-## 📖 Build History & Walkthroughs
+| Role | What they can do |
+|---|---|
+| **Patient** | Chat with an AI health assistant, book appointments, see vitals and medications, read notifications |
+| **Doctor** | Generate SOAP notes from raw clinical notes, get AI briefing cards before a consultation, manage patients and schedule |
+| **Admin** | See a hospital bed grid, review staff rosters, and view billing |
+| **Family** | Read plain-language status updates, schedule visits, chat with the care team |
 
-The project was developed over a 5-day intensive build. You can explore the detailed evolution here:
+## Screenshot
 
-- [📅 Day 1: Database & AI Foundation](./docs/walkthroughs/day1.md)
-- [📅 Day 2: Patient Agent & Appointments](./docs/walkthroughs/day2.md)
-- [📅 Day 3: Doctor Agent & Clinical SOAP Notes](./docs/walkthroughs/day3.md)
-- [📅 Day 4: Hospital & Family Ecosystem](./docs/walkthroughs/day4.md)
-- [📅 Day 5: Premium UI & Final Integration](./docs/walkthroughs/day5.md)
+The sign-in page, captured from a local run. Everything after sign-in needs a Supabase project (see [Quick start](#quick-start)), so no signed-in screens are shown here.
 
----
+## AI agents
 
-## 🤖 AI Agent Ecosystem
+One `ai-agent` edge function ([`supabase/functions/ai-agent`](supabase/functions/ai-agent/index.ts)) calls OpenAI's `gpt-4o-mini` and behaves differently for each role:
 
-MedFlow AI leverages a sophisticated `ai-agent` edge function (it calls OpenAI's `gpt-4o-mini`) that powers specialized behavior for each role:
+| Agent | Used for |
+|---|---|
+| **Clinical** | SOAP note generation, patient briefings and diagnostic suggestions for doctors |
+| **Patient** | Symptom triage, medication reminders and general health questions |
+| **Admin** | Discharge trends and resource questions from hospital data |
+| **Family** | Translating clinical jargon into plain language |
 
-- **Clinical Agent**: Assists doctors with SOAP note generation, patient briefings, and diagnostic suggestions.
-- **Patient Agent**: Provides 24/7 symptom triage, medication reminders, and general health question answering.
-- **Admin Agent**: Analyzes hospital data for predictive discharge trends and resource optimization.
-- **Family Agent**: Translates complex medical jargon into plain language for clear family updates.
+## Portals
 
----
+### Doctor portal
+- **AI SOAP note generator** turns raw notes into a structured record
+- **Briefing cards** summarise a patient's history before a consultation
+- **Patient queue** with urgency markers
+- **Orders** for medications and tests
 
-## 🖥️ Portals & Features
+### Patient portal
+- **AI health bot** in a chat interface
+- **Appointments** with specialty-based doctor matching
+- **Health snapshot** of vitals and active medications
+- **Records** access
 
-### 🩺 Doctor Portal (The Clinical Hub)
-- **AI SOAP Note Generator**: Converts raw clinical notes into professional, structured records automatically.
-- **Intelligent Briefing Cards**: Provides a concise AI-generated summary of a patient's entire history before a consultation.
-- **Smart Patient Queue**: Real-time tracking of patient status with visual urgency markers.
-- **E-Prescribing & Labs**: Integrated order management for medications and diagnostic tests.
+### Admin portal
+- **Bed management** grid with discharge predictions
+- **Operational insights** on admissions and occupancy
+- **Staff rostering** with role filters
+- **Billing** overview
 
-### 👤 Patient Portal (The Personal Health Companion)
-- **AI Health Bot**: A WhatsApp-style interface for instant health questions and clinical support.
-- **Smart Appointments**: Intelligent scheduling with specialty-based doctor matching.
-- **Health Snapshot**: Real-time vital monitoring and active medication tracking.
-- **Secure Records**: One-tap access to labs, imaging, and past clinical summaries.
+### Family portal
+- **Plain-language updates** on a patient's status
+- **Visit scheduling**
+- **Care-line chat** for general enquiries
 
-### 🏢 Admin Portal (The Hospital Command Center)
-- **Predictive Bed Management**: Visual grid of all hospital beds with AI-driven discharge predictions.
-- **Operational Insights**: Real-time analytics on admissions, occupancy rates, and staff efficiency.
-- **Staff Rostering**: Unified scheduling system with role-based filters (Nurses, MDs, Admins).
-- **Billing Intelligence**: Overview of financial operations and billing cycles.
+Routes live under `/patient/*`, `/doctor/*`, `/admin/*` and `/family/*` ([`src/App.tsx`](src/App.tsx)).
 
-### 👨‍👩‍👧 Family Portal (The Care Circle)
-- **Plain-Language Updates**: AI-powered "translation" of clinical statuses into clear, jargon-free updates for family members.
-- **Visit Scheduling**: Seamless coordination of hospital visits aligned with facility policies.
-- **Direct Care-Line**: Secure communication channel for administrative or general inquiries.
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend**: `Vite`, `React 18`, `TypeScript`
-- **Styling**: `Tailwind CSS`, `Shadcn UI`, `Lucide Icons`, `Framer Motion`
-- **Backend**: `Supabase` (Auth, PostgreSQL, Realtime)
-- **AI Microservices**: `Supabase Edge Functions` calling OpenAI `gpt-4o-mini`
-- **Data Fetching**: `React Query` (TanStack Query)
-- **Navigation**: `React Router v6`
-
----
-
-## 🚀 Local Development
-
-1. **Prerequisites**: Ensure you have [Node.js](https://nodejs.org/) installed.
-2. **Clone & Install**:
-   ```bash
-   git clone https://github.com/MacharlaNagamanojreddy/Medical-online-consultant-Hospital.git
-   cd Medical-online-consultant-Hospital
-   npm install
-   ```
-3. **Environment Setup**:
-   - Create a `.env` file in the root directory.
-   - Add your credentials:
-     ```env
-     VITE_SUPABASE_URL=your_supabase_url
-     VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
-     ```
-4. **Run the App**:
-   ```bash
-   npm run dev
-   ```
-
----
-
-## 🔁 Workflow Diagram
+## Architecture
 
 ```mermaid
 flowchart TD
-    A["User Opens App"] --> B["Login via Supabase Auth"]
-    B --> C{"User Role"}
+    A["User opens app"] --> B["Sign in via Supabase Auth"]
+    B --> C{"User role"}
 
-    C -->|"Patient"| D["Patient Portal"]
-    C -->|"Doctor"| E["Doctor Portal"]
-    C -->|"Admin"| F["Admin Portal"]
-    C -->|"Family"| G["Family Portal"]
+    C -->|"Patient"| D["Patient portal"]
+    C -->|"Doctor"| E["Doctor portal"]
+    C -->|"Admin"| F["Admin portal"]
+    C -->|"Family"| G["Family portal"]
 
-    D --> H["Portal Action (Chat / Appointments / Records)"]
+    D --> H["Portal action: chat, appointments, records"]
     E --> H
     F --> H
     G --> H
 
-    H --> I["Call ai-agent Edge Function"]
-    I --> J["OpenAI Model Response"]
-    J --> K["Store/Read Data in Supabase"]
-    K --> L["Real-time UI Update"]
+    H --> I["Call ai-agent edge function"]
+    I --> J["OpenAI gpt-4o-mini response"]
+    J --> K["Store or read data in Supabase"]
+    K --> L["Realtime UI update"]
 ```
 
----
+## Quick start
 
-## ✅ Project status
+You need Node.js and a Supabase project.
 
-All milestones from the 5-day roadmap are implemented. See the [build history](#-build-history--walkthroughs) for what each day delivered.
+```bash
+git clone https://github.com/MacharlaNagamanojreddy/Medical-online-consultant-Hospital.git
+cd Medical-online-consultant-Hospital
+npm install
+```
 
----
+Create a `.env` file in the project root:
 
-## 👥 Authors
+```bash
+VITE_SUPABASE_URL=https://<your-project>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<your publishable (anon) key>
+```
+
+Apply the migration in [`supabase/migrations`](supabase/migrations), deploy the `ai-agent` edge function with an OpenAI key set as its secret, then start the app:
+
+```bash
+npm run dev
+```
+
+The sign-in page shows "Quick Demo Access" buttons that fill in demo credentials. Those accounts only work if you create them in your own Supabase project.
+
+## Build log
+
+The project was built over five days. Each day has a write-up:
+
+- [Day 1: database and AI foundation](docs/walkthroughs/day1.md)
+- [Day 2: patient agent and appointments](docs/walkthroughs/day2.md)
+- [Day 3: doctor agent and SOAP notes](docs/walkthroughs/day3.md)
+- [Day 4: hospital and family ecosystem](docs/walkthroughs/day4.md) (plus the [overhaul notes](docs/walkthroughs/day4-overhaul.md))
+- [Day 5: UI polish and final integration](docs/walkthroughs/day5.md)
+
+More detail is in [`BUILD_DETAIL.md`](BUILD_DETAIL.md).
+
+## Status and known issues
+
+An honest account of where the code stands today:
+
+- **No hosted demo.** The previous Vercel deployment renders a blank page because `VITE_SUPABASE_URL` is not set there, so the link was removed. Setting the two variables in the Vercel project and redeploying would restore it.
+- **Typecheck fails.** `tsc --noEmit -p tsconfig.app.json` reports 12 errors, for example in `PatientBriefingCard.tsx`.
+- **Lint fails.** `eslint .` reports 90 errors and 11 warnings.
+- **Tests.** The test setup (Vitest) contains a single placeholder test. There is no real coverage yet.
+- **Hard-coded second Supabase project.** [`src/integrations/external-supabase/client.ts`](src/integrations/external-supabase/client.ts) contains a project URL and anon key. Anon keys are designed to be public, but the project's row-level security should be reviewed before real data is stored there.
+
+## Authors
 
 - **Macharla Naga Manoj Reddy**: [GitHub](https://github.com/MacharlaNagamanojreddy) · [LinkedIn](https://www.linkedin.com/in/nagamanoj-reddy-8a9888258/)
 - **Moksha Macharla**: [GitHub](https://github.com/mokshamacharla)
