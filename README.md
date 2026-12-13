@@ -1,6 +1,25 @@
-# 🏥 Medical Online Consultant Hospital (MedFlow AI)
+<div align="center">
 
-MedFlow AI is a state-of-the-art, AI-driven healthcare management platform designed to revolutionize the clinical experience. It provides distinct, context-aware portals for **Patients**, **Doctors**, **Hospital Administrators**, and **Family Members**, all unified by a powerful multi-agent AI ecosystem.
+# 🏥 MedFlow AI
+
+**A multi-agent healthcare platform with separate portals for patients, doctors, hospital administrators and family members.**
+
+![React](https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![OpenAI](https://img.shields.io/badge/AI-OpenAI%20gpt--4o--mini-412991?style=flat-square)
+
+[Highlights](#-key-highlights) · [AI agents](#-ai-agent-ecosystem) · [Portals](#%EF%B8%8F-portals--features) · [Tech stack](#%EF%B8%8F-technology-stack) · [Run locally](#-local-development)
+
+**[Live demo](https://maha-beta.vercel.app)**
+
+</div>
+
+> **Demonstration project.** MedFlow AI is a software prototype. It is not a medical device, and its AI output must not be used for real diagnosis or treatment.
+
+MedFlow AI is an AI-driven healthcare management platform that provides distinct, context-aware portals for **Patients**, **Doctors**, **Hospital Administrators** and **Family Members**, all unified by a multi-agent AI ecosystem.
 
 ---
 
@@ -25,7 +44,7 @@ The project was developed over a 5-day intensive build. You can explore the deta
 
 ## 🤖 AI Agent Ecosystem
 
-MedFlow AI leverages a sophisticated `ai-agent` edge function (implemented with Claude 3.5 Sonnet) that powers specialized behavior for each role:
+MedFlow AI leverages a sophisticated `ai-agent` edge function (it calls OpenAI's `gpt-4o-mini`) that powers specialized behavior for each role:
 
 - **Clinical Agent**: Assists doctors with SOAP note generation, patient briefings, and diagnostic suggestions.
 - **Patient Agent**: Provides 24/7 symptom triage, medication reminders, and general health question answering.
@@ -66,7 +85,7 @@ MedFlow AI leverages a sophisticated `ai-agent` edge function (implemented with 
 - **Frontend**: `Vite`, `React 18`, `TypeScript`
 - **Styling**: `Tailwind CSS`, `Shadcn UI`, `Lucide Icons`, `Framer Motion`
 - **Backend**: `Supabase` (Auth, PostgreSQL, Realtime)
-- **AI Microservices**: `Supabase Edge Functions` + `Claude 3.5 Sonnet` / `GPT-4o`
+- **AI Microservices**: `Supabase Edge Functions` calling OpenAI `gpt-4o-mini`
 - **Data Fetching**: `React Query` (TanStack Query)
 - **Navigation**: `React Router v6`
 
@@ -120,20 +139,13 @@ flowchart TD
 
 ---
 
-## ✅ Final Project Status: 100% COMPLETED
-All milestones from the 5-day roadmap have been successfully implemented, verified, and polished. MedFlow AI is ready for demonstration.
+## ✅ Project status
+
+All milestones from the 5-day roadmap are implemented. See the [build history](#-build-history--walkthroughs) for what each day delivered.
 
 ---
 
-## 👤 My Details
+## 👥 Authors
 
-Name: Macharla Naga Manoj Reddy 
-
-Repository: Medical-online-consultant-Hospital
-
----
-
-## 🤝 Contributor Details
-
-Name: Moksha Macharla  
-GitHub: [mokshamacharla](https://github.com/mokshamacharla)
+- **Macharla Naga Manoj Reddy**: [GitHub](https://github.com/MacharlaNagamanojreddy) · [LinkedIn](https://www.linkedin.com/in/nagamanoj-reddy-8a9888258/)
+- **Moksha Macharla**: [GitHub](https://github.com/mokshamacharla)
